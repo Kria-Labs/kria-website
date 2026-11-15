@@ -516,6 +516,42 @@ html[data-theme="dark"] .badge-soon {
   font-size: 0.8125rem;
 }
 
+/* Benchmark results */
+.benchmark-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+}
+
+.benchmark-table {
+  min-width: 48rem;
+  margin: 0;
+}
+
+.benchmark-table th:not(:first-child),
+.benchmark-table td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.benchmark-table th[scope="row"] {
+  text-align: left;
+  white-space: normal;
+}
+
+.benchmark-table caption.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* Fade animations */
 .fade-in {
   opacity: 0;

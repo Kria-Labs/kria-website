@@ -42,8 +42,9 @@
           <h2>Welcome to Kria Documentation</h2>
           <p>
             Kria is a dynamically typed programming language with 64-bit integer and
-            double-precision floating-point numbers, implemented with a Rust bytecode VM.
-            These comprehensive guides cover everything from your first program to advanced patterns and optimization techniques.
+            double-precision floating-point numbers, implemented in Rust. Kria 2.0.0
+            uses an LLVM-based JIT by default for source files and RegisterVM for the
+            interactive REPL.
           </p>
           <p>
             Each section explains current syntax and runtime behavior, with examples aligned
@@ -92,7 +93,7 @@
             </a>
             <a href="docs/architecture.html" class="card card-link">
               <h3>Architecture</h3>
-              <p>Compilation pipeline, bytecode format, stack-based VM, and performance optimizations.</p>
+              <p>Compilation pipeline, the LLVM JIT and RegisterVM backends, and performance optimizations.</p>
             </a>
           </div>
         </section>

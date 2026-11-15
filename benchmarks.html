@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kria, RegisterVM, JIT, Node.js ve Python benchmark sonuçları.">
+  <title>Benchmark Sonuçları — Kria</title>
+  <link rel="icon" href="assets/kria-ico.png" type="image/png">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/config.js"></script>
+  <script src="js/theme.js"></script>
+</head>
+<body data-page="benchmarks">
+  <main id="main-content">
+    <header class="page-header">
+      <h1>Kria Benchmark Sonuçları</h1>
+      <p class="lead">RegisterVM, JIT, Node.js ve Python çalışma sürelerinin karşılaştırması.</p>
+    </header>
+
+    <section class="content-block" aria-labelledby="results-heading">
+      <h2 id="results-heading">Sonuçlar</h2>
+      <p>
+        Süreler milisaniye (ms) cinsindendir. İş yükü boyutları tabloda gösterilmiştir.
+        Dar ekranlarda diğer sütunlar için tabloyu yatay kaydırabilirsiniz.
+      </p>
+      <div class="benchmark-table-wrap" role="region" aria-label="Benchmark sonuçları tablosu" tabindex="0">
+        <table class="compare-table benchmark-table">
+          <caption class="sr-only">İş yüklerine göre RegisterVM, JIT, Node.js ve Python süreleri</caption>
+          <thead>
+            <tr>
+              <th scope="col">İş yükü</th>
+              <th scope="col">Boyut / iterasyon</th>
+              <th scope="col">RegisterVM</th>
+              <th scope="col">JIT</th>
+              <th scope="col">Node.js</th>
+              <th scope="col">Python</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Aritmetik</th>
+              <td>2.000.000</td>
+              <td>101.627 ms</td>
+              <td>0.515 ms</td>
+              <td>5.807 ms</td>
+              <td>76.418 ms</td>
+            </tr>
+            <tr>
+              <th scope="row">Dallanma</th>
+              <td>2.000.000</td>
+              <td>76.662 ms</td>
+              <td>0.388 ms</td>
+              <td>1.998 ms</td>
+              <td>108.942 ms</td>
+            </tr>
+            <tr>
+              <th scope="row">İç içe döngüler</th>
+              <td>1.500 &times; 1.500</td>
+              <td>91.297 ms</td>
+              <td>1.009 ms</td>
+              <td>5.410 ms</td>
+              <td>61.265 ms</td>
+            </tr>
+            <tr>
+              <th scope="row">Fonksiyon çağrıları</th>
+              <td>750.000</td>
+              <td>30.177 ms</td>
+              <td>0.182 ms</td>
+              <td>1.632 ms</td>
+              <td>30.534 ms</td>
+            </tr>
+            <tr>
+              <th scope="row">Özyineleme</th>
+              <td>Fibonacci 20</td>
+              <td>8.591 ms</td>
+              <td>0.237 ms</td>
+              <td>0.378 ms</td>
+              <td>1.020 ms</td>
+            </tr>
+            <tr>
+              <th scope="row">Closure</th>
+              <td>750.000</td>
+              <td>134.116 ms</td>
+              <td>2.986 ms</td>
+              <td>1.873 ms</td>
+              <td>32.424 ms</td>
+            </tr>
+            <tr>
+              <th scope="row">Diziler</th>
+              <td>150.000</td>
+              <td>17.903 ms</td>
+              <td>4.459 ms</td>
+              <td>5.070 ms</td>
+              <td>7.492 ms</td>
+            </tr>
+            <tr>
+              <th scope="row">Nesneler</th>
+              <td>150.000</td>
+              <td>90.422 ms</td>
+              <td>29.618 ms</td>
+              <td>2.221 ms</td>
+              <td>17.391 ms</td>
+            </tr>
+            <tr>
+              <th scope="row">String</th>
+              <td>8.000</td>
+              <td>0.158 ms</td>
+              <td>0.094 ms</td>
+              <td>0.217 ms</td>
+              <td>0.403 ms</td>
+            </tr>
+            <tr>
+              <th scope="row">Başlangıç testi</th>
+              <td><code>print(1)</code></td>
+              <td>15.435 ms</td>
+              <td>59.517 ms</td>
+              <td>44.589 ms</td>
+              <td>154.597 ms</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

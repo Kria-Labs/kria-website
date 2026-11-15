@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Kria — a custom programming language with a flat bytecode VM, written in Rust.">
+  <meta name="description" content="Kria — a dynamically typed programming language written in Rust, with an LLVM JIT runtime and RegisterVM REPL.">
   <title>Kria — Programming Language</title>
   <link rel="icon" href="assets/kria-ico.png" type="image/png">
   <link rel="stylesheet" href="css/theme.css">
@@ -18,9 +18,10 @@
       <span class="hero-badge">Kria &middot; krx </span>
       <h1>Kria Programming Language</h1>
       <p class="lead">
-        A dynamically typed language implemented in Rust, with a bytecode virtual machine.
-        It supports 64-bit integers and double-precision floats, functions, closures, and a
-        persistent interactive REPL. Write <code>.krx</code> files or explore the language.
+        A dynamically typed language implemented in Rust, with an LLVM-based JIT runtime
+        and a RegisterVM-powered interactive REPL. It supports 64-bit integers and
+        double-precision floats, functions, and closures. Write <code>.krx</code> files
+        or explore the language.
       </p>
       <div class="hero-actions">
         <a href="https://github.com/Kria-Labs/kria-lang/releases" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Download Kria</a>
@@ -37,7 +38,7 @@
         </article>
         <article class="card">
           <h3>Interactive REPL</h3>
-          <p>Run <code>kria</code> with no arguments. Persistent session, multi-line input, and command history.</p>
+          <p>Run <code>kria</code> with no arguments. The RegisterVM REPL keeps state between inputs and supports multi-line blocks.</p>
         </article>
         <article class="card">
           <h3>Functions &amp; Closures</h3>
@@ -66,17 +67,18 @@ print(message)</code></pre>
     </section>
 
     <section class="content-block">
-      <h2>Download a ready-to-use build</h2>
+      <h2>Kria 2.0.0</h2>
       <p>
-        Visit the <a href="https://github.com/Kria-Labs/kria-lang/releases" target="_blank" rel="noopener noreferrer">Kria releases page</a>
-        to download published builds. At the time this page was checked, the latest
-        published release was 1.2.0 and included a Windows installer; a prebuilt
-        Linux/macOS binary was not listed. Check the release assets and notes for the
-        latest platform availability. The source repository is at version 1.3.0, so
-        features in the published installer may differ from the current source.
+        The latest release, published on November 15, 2026, fixes lexer and VM bugs,
+        introduces the LLVM-based JIT compiler and RegisterVM, and improves backend
+        performance. The release includes a Windows x86_64 installer; no prebuilt
+        Linux/macOS binaries are listed. Read the
+        <a href="https://github.com/Kria-Labs/kria-lang/releases/tag/2.0.0" target="_blank" rel="noopener noreferrer">2.0.0 release notes</a>
+        or check <a href="https://github.com/Kria-Labs/kria-lang/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+        for the latest assets.
       </p>
       <p>
-        <a href="https://github.com/Kria-Labs/kria-lang/releases" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Download from GitHub Releases</a>
+        <a href="https://github.com/Kria-Labs/kria-lang/releases/tag/2.0.0" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Download Kria 2.0.0</a>
       </p>
     </section>
 
@@ -84,8 +86,10 @@ print(message)</code></pre>
       <h2>Build from source (optional)</h2>
       <p>
         Choose this route only if you want to build Kria yourself. You will need the
-        <a href="https://www.rust-lang.org/tools/install" target="_blank" rel="noopener noreferrer">Rust toolchain</a>;
-        the Kria project uses the Rust 2021 edition.
+        <a href="https://www.rust-lang.org/tools/install" target="_blank" rel="noopener noreferrer">Rust toolchain</a>
+        (Rust 2021 edition). The default JIT backend for running <code>.krx</code>
+        files also requires Clang from LLVM on your <code>PATH</code>; alternatively,
+        select the RegisterVM backend as described below.
       </p>
       <h3>1. Development build</h3>
       <pre><code>cargo build</code></pre>
@@ -105,23 +109,37 @@ print(message)</code></pre>
       <h2>Run Kria</h2>
       <h3>Interactive REPL</h3>
       <pre><code>kria</code></pre>
-      <p>Starts the interactive REPL where you can write and execute Kria code. Variables and functions persist until you exit or reset.</p>
+      <p>Starts the persistent interactive REPL. It always uses the RegisterVM, regardless of the backend setting used for source files.</p>
       
       <p><strong>REPL commands:</strong></p>
       <ul>
         <li><code>:help</code> — Show available commands</li>
-        <li><code>:quit</code> or <code>:exit</code> — Exit the REPL</li>
+        <li><code>:exit</code> — Exit the REPL</li>
         <li><code>:reset</code> — Clear all variables and functions</li>
       </ul>
       
       <h3>Check version</h3>
-      <pre><code>kria -v
-# or
-kria --version</code></pre>
+      <pre><code>kria -v</code></pre>
 
       <h3>Run a source file</h3>
       <pre><code>kria test.krx</code></pre>
       <p>Execute a Kria program from a <code>.krx</code> file.</p>
+      <p>
+        Source files use the LLVM JIT by default. It requires Clang from LLVM on
+        <code>PATH</code>. To use RegisterVM instead, set <code>KRIA_BACKEND=register</code>:
+      </p>
+      <pre><code># Linux / macOS
+KRIA_BACKEND=register kria test.krx
+
+# Windows PowerShell
+$env:KRIA_BACKEND="register"
+.\kria.exe test.krx</code></pre>
+      <p>
+        The setting affects source-file execution only; the REPL continues to use
+        RegisterVM. Remove the variable (<code>unset KRIA_BACKEND</code> on Linux/macOS
+        or <code>Remove-Item Env:KRIA_BACKEND</code> in PowerShell) to return to the
+        default JIT backend.
+      </p>
     </section>
 
     <section class="content-block">
@@ -130,10 +148,9 @@ kria --version</code></pre>
         <div class="platform-card">
           <h3>Windows</h3>
           <p>
-            A Windows installer is available from the
-            <a href="https://github.com/Kria-Labs/kria-lang/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
-            page (check for newer assets). To create an installer from source, install
-            <a href="https://nsis.sourceforge.io/" target="_blank" rel="noopener noreferrer">NSIS</a>.
+            The <a href="https://github.com/Kria-Labs/kria-lang/releases/tag/2.0.0" target="_blank" rel="noopener noreferrer">2.0.0 release</a>
+            includes a Windows x86_64 installer. To build from source, install Rust
+            and <a href="https://nsis.sourceforge.io/" target="_blank" rel="noopener noreferrer">NSIS</a>.
           </p>
           <pre><code>cargo build --release
 cd release
@@ -143,23 +160,20 @@ makensis kria-setup.nsi
         <div class="platform-card">
           <h3>Linux / macOS</h3>
           <p>
-            Check <a href="https://github.com/Kria-Labs/kria-lang/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
-            for newer Linux/macOS binaries. No prebuilt Linux/macOS binary was listed
-            when this page was checked, so use the source build to install to
-            <code>~/.kria/bin</code>:
+            No prebuilt Linux/macOS binary is listed for 2.0.0. Build from source
+            with Rust; the install script copies Kria to <code>~/.kria/bin</code>:
           </p>
-          <pre><code>cd release
-./build.sh install</code></pre>
+          <pre><code>./release/build.sh install</code></pre>
           <p><strong>Create a distributable archive:</strong></p>
-          <pre><code>./build.sh package</code></pre>
-          <p>Creates <code>kria-&lt;version&gt;-&lt;os&gt;-&lt;arch&gt;.tar.gz</code></p>
+          <pre><code>./release/build.sh package</code></pre>
+          <p>Creates a tarball in the <code>release/</code> directory.</p>
         </div>
       </div>
     </section>
 
     <section class="content-block">
       <h2>VS Code extension</h2>
-      <p>Enhance your Kria development experience with the official VS Code extension. Get syntax highlighting, code completion, and go-to-definition support.</p>
+      <p>For an IDE experience, use the official Kria Programming Language VS Code extension.</p>
       <p>
         <a id="vscode-download-link" href="#">Install the Kria VS Code extension</a>
       </p>
