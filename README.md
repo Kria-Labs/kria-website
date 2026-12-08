@@ -15,7 +15,7 @@ Live: [krialang.vercel.app](https://krialang.vercel.app)
 | `benchmarks.html` | Benchmark results for RegisterVM, JIT, Node.js, and Python |
 | `docs/` | Language guides, built-ins, performance, and architecture |
 | `playground.html` | Browser-based editor preview (the Kria runtime is not connected) |
-| `kpm.html` | Kria Package Manager page |
+| `ksl.html` | Kria Standard Library page |
 | `about.html` | About Kria Labs |
 
 Download ready-to-use Kria releases from [GitHub Releases](https://github.com/Kria-Labs/kria-lang/releases); building from source is optional.
@@ -29,7 +29,6 @@ Configured in `js/config.js`:
 | `org` | [Kria-Labs](https://github.com/Kria-Labs) |
 | `lang` | [kria-lang](https://github.com/Kria-Labs/kria-lang) |
 | `vscode` | [kria-vscode](https://github.com/Kria-Labs/kria-vscode) |
-| `kpm` | [kpm](https://github.com/Kria-Labs/kpm) |
 | `website` | [kria-website](https://github.com/Kria-Labs/kria-website) |
 
 ## Local preview

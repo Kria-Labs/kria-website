@@ -2,7 +2,6 @@ const KRIA_LINKS = {
   org: "https://github.com/Kria-Labs",
   lang: "https://github.com/Kria-Labs/kria-lang",
   vscode: "https://github.com/Kria-Labs/kria-vscode",
-  kpm: "https://github.com/Kria-Labs/kpm",
   website: "https://github.com/Kria-Labs/kria-website",
 };
 

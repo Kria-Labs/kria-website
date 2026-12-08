@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kria Standard Library (KSL), built directly into the Kria language runtime.">
+  <title>KSL — Kria Standard Library</title>
+  <link rel="icon" href="assets/kria-ico.png" type="image/png">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/config.js"></script>
+  <script src="js/theme.js"></script>
+</head>
+<body data-page="ksl">
+  <main id="main-content">
+    <header class="page-header">
+      <h1>Kria Standard Library</h1>
+      <p class="lead">
+        <span class="badge">KSL</span>
+        &nbsp; Standard language functionality built directly into Kria.
+      </p>
+    </header>
+
+    <section class="content-block">
+      <h2>What is KSL?</h2>
+      <p>
+        KSL (Kria Standard Library) is the language-level collection of built-in
+        functionality distributed with Kria. It is implemented directly in the
+        language runtime, so programs do not need external libraries or a
+        separate installation step to access standard features.
+      </p>
+    </section>
+
+    <section class="content-block">
+      <h2>Core capabilities</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Input and Output</h3>
+          <p><code>print()</code> writes output, while typed <code>input&lt;...&gt;</code> functions read values from standard input.</p>
+        </article>
+        <article class="card">
+          <h3>Value Inspection</h3>
+          <p><code>type()</code> identifies a runtime value as a number, string, boolean, null, array, object, or function.</p>
+        </article>
+        <article class="card">
+          <h3>Timing</h3>
+          <p><code>wait(milliseconds)</code> pauses execution for the requested duration.</p>
+        </article>
+        <article class="card">
+          <h3>Arrays</h3>
+          <p>Built-in array operations include indexing, length, <code>push()</code>, and <code>pop()</code>.</p>
+        </article>
+        <article class="card">
+          <h3>Objects</h3>
+          <p>Objects support property access, property assignment, and removal with <code>rmv()</code>.</p>
+        </article>
+        <article class="card">
+          <h3>Iteration</h3>
+          <p>Array and object values work with Kria's native <code>for-in</code> loops.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-block">
+      <h2>Built into the runtime</h2>
+      <p>
+        Kria projects use relative <code>.krx</code> file imports for local modules.
+        KSL functionality is available directly within the language runtime.
+      </p>
+      <pre><code>print(type([1, 2, 3]))
+
+set value = input&lt;int&gt;("Enter a number: ")
+wait(250)
+print(value)</code></pre>
+    </section>
+
+    <section class="content-block">
+      <h2>Documentation</h2>
+      <p>
+        See the language reference for detailed signatures and examples:
+      </p>
+      <div class="hero-actions">
+        <a href="docs/builtins.html" class="btn btn-primary">Built-in Functions</a>
+        <a href="docs/arrays-objects.html" class="btn btn-secondary">Arrays and Objects</a>
+        <a href="docs/input-output.html" class="btn btn-secondary">Input and Output</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

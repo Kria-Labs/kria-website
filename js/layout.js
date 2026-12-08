@@ -6,7 +6,6 @@
           org: "#",
           lang: "#",
           vscode: "#",
-          kpm: "#",
           website: "#",
         };
 
@@ -15,7 +14,7 @@
     { href: "/docs.html", label: "Docs", id: "docs" },
     { href: "/benchmarks.html", label: "Benchmarks", id: "benchmarks" },
     { href: "/playground.html", label: "Playground", id: "playground" },
-    { href: "/kpm.html", label: "KPM", id: "kpm" },
+    { href: "/ksl.html", label: "KSL", id: "ksl" },
     { href: "/about.html", label: "About", id: "about" },
   ];
 
@@ -66,7 +65,7 @@
         <ul class="footer-links">
           <li><a href="${links.lang}" target="_blank" rel="noopener noreferrer">kria-lang</a></li>
           <li><a href="${links.vscode}" target="_blank" rel="noopener noreferrer">VS Code</a></li>
-          <li><a href="${links.kpm}" target="_blank" rel="noopener noreferrer">KPM</a></li>
+          <li><a href="/ksl.html">KSL</a></li>
           <li><a href="/docs.html">Docs</a></li>
           <li><a href="${links.website}" target="_blank" rel="noopener noreferrer">Site source</a></li>
         </ul>

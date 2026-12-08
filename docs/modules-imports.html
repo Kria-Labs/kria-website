@@ -108,10 +108,10 @@ print(math.mul(4, 5))</code></pre>
           </p>
           <p>
             Imports must be at module top level and use the <code>.krx</code> extension.
-            Circular imports are rejected. The current system has no package registry or
-            non-relative package search path; the REPL does not support imports.
+            Circular imports are rejected, and the REPL does not support imports.
             Module globals share the compiled program's global namespace, so avoid
-            reusing global names across files.
+            reusing global names across files. Standard functionality is built into
+            the runtime as the <a href="../ksl.html">Kria Standard Library (KSL)</a>.
           </p>
           <h3>Project Structure Example</h3>
           <pre><code>project/
@@ -136,10 +136,7 @@ import utils from "./utils/helpers.krx"</code></pre>
             <li><strong>Keep modules focused</strong> — Each module should have a single responsibility</li>
             <li><strong>Document exports</strong> — Add comments explaining exported functions</li>
           </ul>
-          <p>
-            Kria's package manager (KPM) is planned; the current language repository
-            documents only relative file imports.
-          </p>
+          <p>Standard library functionality is built directly into the Kria runtime.</p>
         </section>
       </div>
     </div>
